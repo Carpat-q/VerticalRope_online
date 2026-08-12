@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<title>VerticalRope - Equipos para Trabajo en Alturas</title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="" name="keywords"/>
+<meta content="" name="description"/>
+<!-- Google Web Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;family=Raleway:wght@600;800&amp;display=swap" rel="stylesheet"/>
+<!-- Icon Font Stylesheet -->
+<link href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet"/>
+<!-- Libraries Stylesheet -->
+<link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet"/>
+<link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet"/>
+<!-- Customized Bootstrap Stylesheet -->
+<link href="css/bootstrap.min.css" rel="stylesheet"/>
+<!-- Template Stylesheet -->
+<link href="css/style.css" rel="stylesheet"/>
+</link><script src="js/verticalrope-products.js"></script>
+</head>
+<body>
+<!-- Spinner Start -->
+<div class="show w-100 vh-100 bg-white position-fixed translate-middle top-50 start-50 d-flex align-items-center justify-content-center" id="spinner">
+<div class="spinner-grow text-primary" role="status"></div>
+</div>
+<!-- Spinner End -->
+<!-- Navbar start -->
+<div class="container-fluid fixed-top">
+<div class="container topbar bg-primary d-none d-lg-block">
+<div class="d-flex justify-content-between">
+<div class="top-info ps-2">
+<small class="me-3"><i class="fas fa-map-marker-alt me-2 text-secondary"></i> <a class="text-white" href="#">Colombia</a></small>
+<small class="me-3"><i class="fas fa-envelope me-2 text-secondary"></i><a class="text-white" href="#">correo@verticalrope.com</a></small>
+</div>
+<div class="top-link pe-2">
+<a class="text-white" href="#"><small class="text-white mx-2">Política de privacidad</small>/</a>
+<a class="text-white" href="#"><small class="text-white mx-2">Términos de uso</small>/</a>
+<a class="text-white" href="#"><small class="text-white ms-2">Ventas y devoluciones</small></a>
+</div>
+</div>
+</div>
+<div class="container px-0">
+<nav class="navbar navbar-light bg-white navbar-expand-xl">
+<a class="navbar-brand" href="index.html"><h1 class="text-primary display-6">VerticalRope</h1></a>
+<button class="navbar-toggler py-2 px-3" data-bs-target="#navbarCollapse" data-bs-toggle="collapse" type="button">
+<span class="fa fa-bars text-primary"></span>
+</button>
+<div class="collapse navbar-collapse bg-white" id="navbarCollapse">
+<div class="navbar-nav mx-auto">
+<a class="nav-item nav-link" href="index.html">Inicio</a>
+<a class="nav-item nav-link" href="shop.html">Tienda</a>
+<a class="nav-item nav-link" href="shop-detail.html">Detalle del producto</a>
+<div class="nav-item dropdown">
+<a class="nav-link dropdown-toggle active" data-bs-toggle="dropdown" href="#">Páginas</a>
+<div class="dropdown-menu m-0 bg-secondary rounded-0">
+<a class="dropdown-item active" href="cart.html">Carrito</a>
+<a class="dropdown-item" href="chackout.html">Finalizar compra</a>
+<a class="dropdown-item" href="testimonial.html">Testimonios</a>
+<a class="dropdown-item" href="404.html">Página 404</a>
+</div>
+</div>
+<a class="nav-item nav-link" href="contact.html">Contacto</a>
+</div>
+<div class="d-flex m-3 me-0">
+<button class="btn-search btn border border-secondary btn-md-square rounded-circle bg-white me-4" data-bs-target="#searchModal" data-bs-toggle="modal"><i class="fas fa-search text-primary"></i></button>
+<a class="position-relative me-4 my-auto" href="cart.html">
+<i class="fa fa-shopping-bag fa-2x"></i>
+<span class="position-absolute bg-secondary rounded-circle d-flex align-items-center justify-content-center text-dark px-1 vr-cart-count" style="top: -5px; left: 15px; height: 20px; min-width: 20px;">0</span>
+</a>
+<a class="my-auto" href="#">
+<i class="fas fa-user fa-2x"></i>
+</a>
+</div>
+</div>
+</nav>
+</div>
+</div>
+<!-- Navbar End -->
+<!-- Modal Search Start -->
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="searchModal" tabindex="-1">
+<div class="modal-dialog modal-fullscreen">
+<div class="modal-content rounded-0">
+<div class="modal-header">
+<h5 class="modal-title" id="exampleModalLabel">Buscar por palabra clave</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body d-flex align-items-center">
+<div class="input-group w-75 mx-auto d-flex">
+<input aria-describedby="search-icon-1" class="form-control p-3" placeholder="keywords" type="search"/>
+<span class="input-group-text p-3" id="search-icon-1"><i class="fa fa-search"></i></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal Search End -->
+<!-- Single Page Header start -->
+<div class="container-fluid page-header py-5">
+<h1 class="text-center text-white display-6">Carrito</h1>
+<ol class="breadcrumb justify-content-center mb-0">
+<li class="breadcrumb-item"><a href="#">Inicio</a></li>
+<li class="breadcrumb-item"><a href="#">Páginas</a></li>
+<li class="breadcrumb-item active text-white">Carrito</li>
+</ol>
+</div>
+<!-- Single Page Header End -->
+<!-- Carrito Page Start -->
+<div class="container-fluid py-5">
+<div class="container py-5">
+<div class="table-responsive">
+<table class="table">
+<thead>
+<tr>
+<th scope="col">Productos</th>
+<th scope="col">Nombre</th>
+<th scope="col">Precio</th>
+<th scope="col">Cantidad</th>
+<th scope="col">Total</th>
+<th scope="col">Acciones</th>
+</tr>
+</thead>
+<tbody id="vr-cart-items"><tr><td colspan="6" id="vr-empty">Tu carrito está vacío.</td></tr></tbody>
+</table>
+</div>
+<div class="mt-5">
+<input class="border-0 border-bottom rounded me-5 py-3 mb-4" placeholder="Coupon Code" type="text"/>
+<button class="btn border-secondary rounded-pill px-4 py-3 text-primary" type="button">Aplicar cupón</button>
+</div>
+<div class="row g-4 justify-content-end">
+<div class="col-8"></div>
+<div class="col-sm-8 col-md-7 col-lg-6 col-xl-4">
+<div class="bg-light rounded">
+<div class="p-4">
+<h1 class="display-6 mb-4">Carrito <span class="fw-normal">Total</span></h1>
+<div class="d-flex justify-content-between mb-4">
+<h5 class="mb-0 me-4">Subtotal:<span id="vr-subtotal"></span></h5>
+
+</div>
+<div class="d-flex justify-content-between">
+<h5 class="mb-0 me-4">Envío</h5>
+<div class="">
+<p class="mb-0">Tarifa fija: </p>
+</div>
+</div>
+<p class="mb-0 text-end">Envío a Colombia.</p>
+</div>
+<div class="py-4 mb-4 border-top border-bottom d-flex justify-content-between">
+<h5 class="mb-0 ps-4 me-4">Total<span id="vr-total"></span></h5>
+
+</div>
+<button class="btn border-secondary rounded-pill px-4 py-3 text-primary text-uppercase mb-4 ms-4" type="button">Continuar con la compra</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Carrito Page End -->
+<!-- Footer Start -->
+<div class="container-fluid bg-dark text-white-50 footer pt-5 mt-5">
+<div class="container py-5">
+<div class="pb-4 mb-4" style="border-bottom: 1px solid rgba(226, 175, 24, 0.5) ;">
+<div class="row g-4">
+<div class="col-lg-3">
+<a href="#">
+<h1 class="text-primary mb-0">VerticalRope</h1>
+<p class="text-secondary mb-0">Equipos seguros y confiables</p>
+</a>
+</div>
+<div class="col-lg-6">
+<div class="position-relative mx-auto">
+<input class="form-control border-0 w-100 py-3 px-4 rounded-pill" placeholder="Your Email" type="number"/>
+<button class="btn btn-primary border-0 border-secondary py-3 px-4 position-absolute rounded-pill text-white" style="top: 0; right: 0;" type="submit">Suscríbete ahora</button>
+</div>
+</div>
+<div class="col-lg-3">
+<div class="d-flex justify-content-end pt-3">
+<a class="btn btn-outline-secondary me-2 btn-md-square rounded-circle" href=""><i class="fab fa-twitter"></i></a>
+<a class="btn btn-outline-secondary me-2 btn-md-square rounded-circle" href=""><i class="fab fa-facebook-f"></i></a>
+<a class="btn btn-outline-secondary me-2 btn-md-square rounded-circle" href=""><i class="fab fa-youtube"></i></a>
+<a class="btn btn-outline-secondary btn-md-square rounded-circle" href=""><i class="fab fa-linkedin-in"></i></a>
+</div>
+</div>
+</div>
+</div>
+<div class="row g-5">
+<div class="col-lg-3 col-md-6">
+<div class="footer-item">
+<h4 class="text-light mb-3">¿Por qué elegir VerticalRope?</h4>
+<p class="mb-4">typesetting, remaining essentially unchanged. It was 
+                                popularised in the 1960s with the like Aldus PageMaker including of Lorem Ipsum.</p>
+<a class="btn border-secondary py-2 px-4 rounded-pill text-primary" href="">Leer más</a>
+</div>
+</div>
+<div class="col-lg-3 col-md-6">
+<div class="d-flex flex-column text-start footer-item">
+<h4 class="text-light mb-3">Información de la tienda</h4>
+<a class="btn-link" href="">Sobre nosotros</a>
+<a class="btn-link" href="">Contacto Us</a>
+<a class="btn-link" href="">Política de privacidad</a>
+<a class="btn-link" href="">Términos y condiciones</a>
+<a class="btn-link" href="">Política de devoluciones</a>
+<a class="btn-link" href="">Preguntas frecuentes y ayuda</a>
+</div>
+</div>
+<div class="col-lg-3 col-md-6">
+<div class="d-flex flex-column text-start footer-item">
+<h4 class="text-light mb-3">Cuenta</h4>
+<a class="btn-link" href="">Mi cuenta</a>
+<a class="btn-link" href="">Detalles de la tienda</a>
+<a class="btn-link" href="">Carrito de compras</a>
+<a class="btn-link" href="">Lista de deseos</a>
+<a class="btn-link" href="">Historial de pedidos</a>
+<a class="btn-link" href="">Pedidos internacionales</a>
+</div>
+</div>
+<div class="col-lg-3 col-md-6">
+<div class="footer-item">
+<h4 class="text-light mb-3">Contacto</h4>
+<p>Dirección: Por definir</p>
+<p>Correo: correo@verticalrope.com</p>
+<p>Teléfono: Por definir</p>
+<p>Medios de pago aceptados</p>
+<img alt="" class="img-fluid" src="img/payment.png"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer End -->
+<!-- Copyright Start -->
+<div class="container-fluid copyright bg-dark py-4">
+<div class="container">
+<div class="row">
+<div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+<span class="text-light"><a href="#"><i class="fas fa-copyright text-light me-2"></i>VerticalRope</a>, Todos los derechos reservados.</span>
+</div>
+<div class="col-md-6 my-auto text-center text-md-end text-white">
+<!--/*** This template is free as long as you keep the below author’s credit link/attribution link/backlink. ***/-->
+<!--/*** If you'd like to use the template without the below author’s credit link/attribution link/backlink, ***/-->
+<!--/*** you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". ***/-->
+                        Diseñado por <a class="border-bottom" href="https://htmlcodex.com">HTML Codex</a> Distribuido por <a class="border-bottom" href="https://themewagon.com">ThemeWagon</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Copyright End -->
+<!-- Back to Top -->
+<a class="btn btn-primary border-3 border-primary rounded-circle back-to-top" href="#"><i class="fa fa-arrow-up"></i></a>
+<!-- JavaScript Libraries -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="lib/easing/easing.min.js"></script>
+<script src="lib/waypoints/waypoints.min.js"></script>
+<script src="lib/lightbox/js/lightbox.min.js"></script>
+<script src="lib/owlcarousel/owl.carousel.min.js"></script>
+<!-- Template Javascript -->
+<script src="js/main.js"></script>
+<script src="js/products.js"></script><script>
+const vrRenderCart=()=>{const box=document.getElementById('vr-cart-items');if(!box)return;const c=vrCart();box.innerHTML='';if(!c.length){box.innerHTML='<tr><td colspan="6" class="text-center py-5">Tu carrito está vacío. <a href="shop.html" class="text-primary">Ver productos</a></td></tr>';}let sub=0;c.forEach((i,n)=>{const total=i.price*i.quantity;sub+=total;box.insertAdjacentHTML('beforeend',`<tr><th><img src="${i.image}" class="img-fluid rounded" style="width:80px;height:80px;object-fit:cover"></th><td><p class="mb-0 mt-4">${i.name}</p></td><td><p class="mb-0 mt-4">${vrMoney(i.price)}</p></td><td><div class="input-group mt-4" style="width:110px"><button class="btn btn-sm btn-minus rounded-circle bg-light border" data-i="${n}">−</button><input class="form-control form-control-sm text-center border-0" value="${i.quantity}" readonly><button class="btn btn-sm btn-plus rounded-circle bg-light border" data-i="${n}">+</button></div></td><td><p class="mb-0 mt-4">${vrMoney(total)}</p></td><td><button class="btn btn-md rounded-circle bg-light border mt-4 vr-remove" data-i="${n}"><i class="fa fa-times text-danger"></i></button></td></tr>`)});document.getElementById('vr-subtotal').textContent=vrMoney(sub);document.getElementById('vr-total').textContent=vrMoney(sub);box.querySelectorAll('.vr-remove').forEach(b=>b.onclick=()=>{c.splice(+b.dataset.i,1);vrSave(c);vrRenderCart()});box.querySelectorAll('.btn-plus').forEach(b=>b.onclick=()=>{c[+b.dataset.i].quantity++;vrSave(c);vrRenderCart()});box.querySelectorAll('.btn-minus').forEach(b=>b.onclick=()=>{c[+b.dataset.i].quantity=Math.max(1,c[+b.dataset.i].quantity-1);vrSave(c);vrRenderCart()})};document.addEventListener('DOMContentLoaded',vrRenderCart);
+</script>
+<script id="vr-cart-app">
+document.addEventListener("DOMContentLoaded",function(){
+  const body=document.querySelector("tbody") || document.querySelector(".cart-items");
+  if(!body) return;
+
+  function render(){
+    const cart=vrGetCart();
+    body.innerHTML="";
+    if(!cart.length){
+      body.innerHTML='<tr><td colspan="6" class="text-center py-5">Tu carrito está vacío.</td></tr>';
+      return;
+    }
+    cart.forEach(item=>{
+      const tr=document.createElement("tr");
+      tr.innerHTML=`
+        <td><img src="${item.image}" style="width:70px;height:70px;object-fit:cover;border-radius:8px" alt="${item.name}"></td>
+        <td class="align-middle fw-bold">${item.name}</td>
+        <td class="align-middle">Cantidad</td>
+        <td class="align-middle">
+          <div class="input-group" style="max-width:150px">
+            <button class="btn btn-outline-secondary" data-action="minus">−</button>
+            <input class="form-control text-center" value="${item.quantity}" readonly>
+            <button class="btn btn-outline-secondary" data-action="plus">+</button>
+          </div>
+        </td>
+        <td class="align-middle"><button class="btn btn-outline-danger btn-sm" data-action="remove">Eliminar</button></td>`;
+      tr.querySelector('[data-action="minus"]').onclick=()=>{item.quantity=Math.max(1,item.quantity-1);vrSaveCart(cart);render();};
+      tr.querySelector('[data-action="plus"]').onclick=()=>{item.quantity++;vrSaveCart(cart);render();};
+      tr.querySelector('[data-action="remove"]').onclick=()=>{vrSaveCart(cart.filter(x=>x.id!==item.id));render();};
+      body.appendChild(tr);
+    });
+    vrUpdateCartCount();
+    const summary=document.getElementById("vr-cart-summary");
+    if(summary) summary.innerHTML=`<div class="vr-cart-summary"><div class="vr-cart-total-label">Productos en el carrito: ${cart.reduce((s,i)=>s+i.quantity,0)}</div><div class="mt-2">Los precios y cotizaciones se consultan directamente con VerticalRope.</div></div>`;
+  }
+  render();
+});
+</script>
+</body>
+</html>
