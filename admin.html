@@ -4,22 +4,263 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Administración - VerticalRope</title>
-<link rel="stylesheet" href="css/bootstrap.min.css">
-<link rel="stylesheet" href="css/style.css">
+<link href="css/bootstrap.min.css" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+<link href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" rel="stylesheet">
+<style>
+  .vr-admin-card { background:#fff; border:1px solid #eee; border-radius:10px; padding:20px; height:100%; }
+  .vr-product-thumb { width:56px; height:56px; object-fit:cover; border-radius:8px; }
+  #product-form-panel { display:none; }
+  .table td { vertical-align: middle; }
+</style>
 </head>
 <body>
 <div class="container py-5">
+
   <div class="d-flex justify-content-between align-items-center mb-4">
-    <div><h1 class="fw-bold">VerticalRope</h1><p class="text-muted mb-0">Panel de administración</p></div>
-    <a href="index.html" class="btn btn-outline-success">Volver a la tienda</a>
+    <div>
+      <h1 class="fw-bold m-0">VerticalRope</h1>
+      <p class="text-muted mb-0">Panel de administración</p>
+    </div>
+    <div class="d-flex gap-2">
+      <a href="index.html" class="btn btn-outline-success">Volver a la tienda</a>
+      <button id="logout-btn" class="btn btn-outline-danger">Cerrar sesión</button>
+    </div>
   </div>
-  <div class="row g-4">
-    <div class="col-md-6 col-lg-3"><div class="vr-admin-card"><h5>Productos</h5><p>Agregar, editar y eliminar productos.</p><button class="btn btn-primary btn-sm">Gestionar</button></div></div>
-    <div class="col-md-6 col-lg-3"><div class="vr-admin-card"><h5>Categorías</h5><p>Administrar categorías de productos.</p><button class="btn btn-primary btn-sm">Gestionar</button></div></div>
-    <div class="col-md-6 col-lg-3"><div class="vr-admin-card"><h5>Inventario</h5><p>Consultar disponibilidad de productos.</p><button class="btn btn-primary btn-sm">Gestionar</button></div></div>
-    <div class="col-md-6 col-lg-3"><div class="vr-admin-card"><h5>Pedidos</h5><p>Consultar solicitudes y cambiar estados.</p><button class="btn btn-primary btn-sm">Gestionar</button></div></div>
+
+  <div class="alert alert-info">
+    <strong>Modo demostración:</strong> los cambios que hagas aquí se guardan en este navegador
+    (no en un servidor). Sirven para mostrar cómo funcionaría el panel; para producción real
+    se necesita conectar una base de datos.
   </div>
-  <div class="alert alert-info mt-4">Este panel es una interfaz de demostración. No utiliza MySQL ni guarda cambios administrativos.</div>
+
+  <!-- Resumen -->
+  <div class="row g-4 mb-4">
+    <div class="col-md-6 col-lg-3">
+      <div class="vr-admin-card">
+        <h6 class="text-muted">Productos activos</h6>
+        <h2 id="stat-total" class="fw-bold m-0">0</h2>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="vr-admin-card">
+        <h6 class="text-muted">Sin stock</h6>
+        <h2 id="stat-sinstock" class="fw-bold m-0">0</h2>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="vr-admin-card">
+        <h6 class="text-muted">Categorías</h6>
+        <h2 id="stat-categorias" class="fw-bold m-0">0</h2>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="vr-admin-card d-flex flex-column justify-content-center">
+        <button id="new-product-btn" class="btn btn-primary w-100"><i class="fa fa-plus me-2"></i>Nuevo producto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formulario de producto (agregar/editar) -->
+  <div id="product-form-panel" class="vr-admin-card mb-4">
+    <h5 id="form-title" class="mb-3">Nuevo producto</h5>
+    <form id="product-form">
+      <input type="hidden" id="product-id">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Nombre</label>
+          <input type="text" id="f-name" class="form-control" required>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Precio (COP)</label>
+          <input type="number" id="f-price" class="form-control" min="0" required>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Stock</label>
+          <input type="number" id="f-stock" class="form-control" min="0" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Categoría</label>
+          <select id="f-category" class="form-select" required></select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Imagen</label>
+          <select id="f-image" class="form-select" required></select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Vista previa</label>
+          <div><img id="f-image-preview" class="vr-product-thumb" src="" alt=""></div>
+        </div>
+        <div class="col-12">
+          <label class="form-label">Descripción</label>
+          <textarea id="f-description" class="form-control" rows="2" required></textarea>
+        </div>
+        <div class="col-12">
+          <label class="form-label">Información adicional (opcional)</label>
+          <textarea id="f-extra" class="form-control" rows="2"></textarea>
+        </div>
+      </div>
+      <div class="mt-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Guardar producto</button>
+        <button type="button" id="cancel-form-btn" class="btn btn-outline-secondary">Cancelar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Listado de productos -->
+  <div class="vr-admin-card">
+    <h5 class="mb-3">Productos</h5>
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th class="text-end">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="product-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
 </div>
+
+<script src="js/products.js"></script>
+<script src="js/vr-admin.js"></script>
+<script>
+  vrAdminRequireLogin();
+
+  document.getElementById("logout-btn").addEventListener("click", () => {
+    vrAdminLogout();
+    window.location.href = "admin-login.html";
+  });
+
+  const IMAGE_OPTIONS = [
+    "img/fruite-item-1.jpg","img/fruite-item-2.jpg","img/fruite-item-3.jpg",
+    "img/fruite-item-4.jpg","img/fruite-item-5.jpg","img/fruite-item-6.jpg",
+    "img/vegetable-item-1.jpg","img/vegetable-item-2.jpg","img/vegetable-item-3.png",
+    "img/vegetable-item-4.jpg","img/vegetable-item-5.jpg","img/vegetable-item-6.jpg",
+    "img/best-product-1.jpg","img/best-product-2.jpg","img/best-product-3.jpg",
+    "img/best-product-4.jpg","img/best-product-5.jpg","img/best-product-6.jpg"
+  ];
+
+  const categorySelect = document.getElementById("f-category");
+  VR_ADMIN_CATEGORIES.forEach(cat => {
+    const opt = document.createElement("option");
+    opt.value = cat; opt.textContent = cat;
+    categorySelect.appendChild(opt);
+  });
+
+  const imageSelect = document.getElementById("f-image");
+  IMAGE_OPTIONS.forEach(src => {
+    const opt = document.createElement("option");
+    opt.value = src; opt.textContent = src.replace("img/", "");
+    imageSelect.appendChild(opt);
+  });
+  imageSelect.addEventListener("change", () => {
+    document.getElementById("f-image-preview").src = imageSelect.value;
+  });
+
+  const formPanel = document.getElementById("product-form-panel");
+  const form = document.getElementById("product-form");
+
+  function openForm(product) {
+    form.reset();
+    if (product) {
+      document.getElementById("form-title").textContent = "Editar producto";
+      document.getElementById("product-id").value = product.id;
+      document.getElementById("f-name").value = product.name;
+      document.getElementById("f-price").value = product.price;
+      document.getElementById("f-stock").value = product.stock;
+      document.getElementById("f-category").value = product.category;
+      document.getElementById("f-image").value = product.image;
+      document.getElementById("f-description").value = product.description;
+      document.getElementById("f-extra").value = product.extra || "";
+    } else {
+      document.getElementById("form-title").textContent = "Nuevo producto";
+      document.getElementById("product-id").value = "";
+      document.getElementById("f-image").value = IMAGE_OPTIONS[0];
+    }
+    document.getElementById("f-image-preview").src = document.getElementById("f-image").value;
+    formPanel.style.display = "block";
+    formPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function closeForm() {
+    formPanel.style.display = "none";
+  }
+
+  document.getElementById("new-product-btn").addEventListener("click", () => openForm(null));
+  document.getElementById("cancel-form-btn").addEventListener("click", closeForm);
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const id = document.getElementById("product-id").value;
+    const data = {
+      name: document.getElementById("f-name").value.trim(),
+      price: document.getElementById("f-price").value,
+      stock: document.getElementById("f-stock").value,
+      category: document.getElementById("f-category").value,
+      image: document.getElementById("f-image").value,
+      description: document.getElementById("f-description").value.trim(),
+      extra: document.getElementById("f-extra").value.trim()
+    };
+    if (id) {
+      vrAdminUpdateProduct(id, data);
+    } else {
+      vrAdminAddProduct(data);
+    }
+    closeForm();
+    renderTable();
+  });
+
+  function renderTable() {
+    const products = Object.values(vrAdminGetMergedProducts());
+    const tbody = document.getElementById("product-table-body");
+    tbody.innerHTML = "";
+
+    products.forEach(p => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><img class="vr-product-thumb" src="${p.image}" alt="${p.name}"></td>
+        <td>${p.name}</td>
+        <td>${p.category}</td>
+        <td>${vrAdminMoney(p.price)}</td>
+        <td>${p.stock > 0 ? p.stock : '<span class="text-danger">0</span>'}</td>
+        <td class="text-end">
+          <button class="btn btn-sm btn-outline-primary me-1" data-edit="${p.id}"><i class="fa fa-pen"></i></button>
+          <button class="btn btn-sm btn-outline-danger" data-delete="${p.id}"><i class="fa fa-trash"></i></button>
+        </td>`;
+      tbody.appendChild(tr);
+    });
+
+    tbody.querySelectorAll("[data-edit]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-edit");
+        openForm(vrAdminGetMergedProducts()[id]);
+      });
+    });
+    tbody.querySelectorAll("[data-delete]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-delete");
+        const p = vrAdminGetMergedProducts()[id];
+        if (confirm(`¿Eliminar "${p.name}"? Esta acción se puede revertir solo editando de nuevo.`)) {
+          vrAdminDeleteProduct(id);
+          renderTable();
+        }
+      });
+    });
+
+    document.getElementById("stat-total").textContent = products.length;
+    document.getElementById("stat-sinstock").textContent = products.filter(p => !p.stock || p.stock <= 0).length;
+    document.getElementById("stat-categorias").textContent = new Set(products.map(p => p.category)).size;
+  }
+
+  renderTable();
+</script>
 </body>
 </html>
